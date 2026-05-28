@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Mechanic Simulator 2018</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#0d1117;
+  color:white;
+  font-family:'Inter', sans-serif;
+}
+
+/* HERO VIDEO */
+.hero{
+  position:relative;
+  height:100vh;
+  overflow:hidden;
+}
+
+.hero video{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  min-width:100%;
+  min-height:100%;
+  object-fit:cover;
+  filter:brightness(35%);
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.65);
+}
+
+.hero-content{
+  position:absolute;
+  z-index:2;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  width:90%;
+  max-width:1000px;
+}
+
+.hero-content h1{
+  font-size:70px;
+  color:#00d9ff;
+  font-family:'Orbitron', sans-serif;
+  margin-bottom:20px;
+}
+
+.hero-content p{
+  font-size:20px;
+  color:#cbd5e1;
+  line-height:1.8;
+}
+
+.buttons{
+  margin-top:25px;
+}
+
+.btn{
+  display:inline-block;
+  padding:14px 22px;
+  margin:8px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.btn-buy{
+  background:#00d9ff;
+  color:black;
+}
+
+.btn-buy:hover{
+  background:#58a6ff;
+}
+
+.btn-trailer{
+  background:#161b22;
+  color:white;
+  border:1px solid #30363d;
+}
+
+/* NAV */
+nav{
+  position:sticky;
+  top:0;
+  background:#161b22;
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  padding:18px;
+  border-bottom:1px solid #30363d;
+  z-index:999;
+}
+
+nav a{
+  color:#58a6ff;
+  text-decoration:none;
+  font-weight:600;
+}
+
+nav a:hover{
+  color:#00d9ff;
+}
+
+/* CONTENT */
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+  padding:80px 0;
+}
+
+section{
+  margin-bottom:100px;
+}
+
+h2{
+  font-size:40px;
+  color:#00d9ff;
+  font-family:'Orbitron', sans-serif;
+  margin-bottom:20px;
+}
+
+p{
+  font-size:18px;
+  line-height:1.9;
+  color:#d0d7de;
+}
+
+.box{
+  background:#161b22;
+  padding:25px;
+  border-radius:15px;
+  border:1px solid #30363d;
+}
+
+/* DLC */
+.dlc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.dlc-card{
+  background:#161b22;
+  padding:20px;
+  border-radius:16px;
+  border:1px solid #30363d;
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+.dlc-card:hover{
+  transform:translateY(-6px);
+  border-color:#00d9ff;
+  box-shadow:0 0 20px rgba(0,217,255,0.2);
+}
+
+.dlc-card h3{
+  color:#00d9ff;
+  margin-bottom:8px;
+}
+
+/* FOOTER */
+footer{
+  background:#161b22;
+  text-align:center;
+  padding:40px;
+  border-top:1px solid #30363d;
+  color:#8b949e;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero h1{font-size:38px;}
+  .hero p{font-size:16px;}
+  h2{font-size:30px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header class="hero">
+
+  <video autoplay muted loop>
+    <source src="https://cdn.coverr.co/videos/coverr-mechanic-working-on-a-car-5553/1080p.mp4">
+  </video>
+
+  <div class="hero-content">
+    <h1>CAR MECHANIC SIMULATOR 2018</h1>
+
+    <p>
+      Реалистичный симулятор автомеханика, где ты строишь свою мастерскую,
+      ремонтируешь автомобили, находишь редкие машины и развиваешь бизнес.
+    </p>
+
+    <div class="buttons">
+      <a class="btn btn-buy" href="https://store.steampowered.com/app/645630/" target="_blank">Купить игру</a>
+      <a class="btn btn-trailer" href="https://www.youtube.com/watch?v=tyjWQue_WTw" target="_blank">Трейлер</a>
+    </div>
+  </div>
+
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#about">Об игре</a>
+  <a href="#gameplay">Геймплей</a>
+  <a href="#dlc">DLC</a>
+</nav>
+
+<div class="container">
+
+<!-- ABOUT -->
+<section id="about">
+<h2>Об игре</h2>
+<div class="box">
+<p>
+Car Mechanic Simulator 2018 — это детализированный симулятор автосервиса, в котором игрок получает полный контроль над процессом ремонта, диагностики и обслуживания автомобилей.
+
+В начале игры вы начинаете с небольшой мастерской и базового набора инструментов. Постепенно вы расширяете свой бизнес: покупаете новое оборудование, открываете дополнительные рабочие зоны и берёте более сложные и дорогие заказы.
+
+Игровой процесс построен вокруг реалистичной системы диагностики. Автомобили поступают с различными неисправностями, которые не всегда очевидны. Игроку необходимо использовать диагностические инструменты, такие как сканер ошибок, тест-драйв и визуальный осмотр, чтобы определить источник проблемы.
+
+Каждая машина состоит из множества отдельных компонентов: двигатель, подвеска, тормозная система, коробка передач и кузовные элементы. Все детали можно снимать, заменять или ремонтировать вручную, что создаёт глубокую механическую симуляцию.
+
+В игре присутствует система разборки автомобилей до винтика. Вы можете полностью разобрать двигатель, заменить изношенные детали, собрать его обратно и протестировать результат на динамометрическом стенде.
+
+Отдельное внимание уделено экономике. Игрок зарабатывает деньги за выполненные заказы, участвует в аукционах, покупает машины на свалках и восстанавливает их для перепродажи с прибылью.
+
+Также доступна система редких автомобилей и коллекционных находок, которые требуют более сложного ремонта, но приносят значительно больший доход.
+
+Car Mechanic Simulator 2018 включает лицензированные автомобили различных производителей и широкий набор DLC, добавляющих новые машины, детали и возможности кастомизации.
+
+Игра сочетает в себе медитативный геймплей, техническую точность и постепенное развитие бизнеса, создавая ощущение реальной работы автомеханика.
+</p>
+</div>
+</section>
+
+<!-- GAMEPLAY -->
+<section id="gameplay">
+<h2>Геймплей</h2>
+<div class="box">
+<p>
+Геймплей Car Mechanic Simulator 2018 построен вокруг полного цикла работы автомеханика — от приёма автомобиля до его полного восстановления и тестирования.
+
+Игрок начинает с приёма заказов в мастерской. Клиенты привозят автомобили с различными проблемами: от простых поломок вроде замены тормозных колодок до сложных неисправностей двигателя или коробки передач. Каждая заявка содержит описание симптомов, но точная причина поломки не всегда очевидна.
+
+Основная часть геймплея — диагностика. Игрок использует визуальный осмотр, тест-драйв и диагностический сканер, чтобы определить неисправные детали. Иногда одна и та же проблема может быть вызвана несколькими различными узлами автомобиля, что делает процесс более сложным и реалистичным.
+
+После выявления неисправностей начинается ремонт. Игрок может вручную разбирать автомобиль на отдельные компоненты: двигатель, подвеску, тормозную систему, трансмиссию и кузовные элементы. Каждая деталь снимается отдельно и может быть заменена, отремонтирована или продана.
+
+Особое внимание уделено механике двигателя. Игрок может полностью разобрать двигатель до отдельных частей, таких как поршни, коленвал, распредвал и прокладки, а затем собрать его обратно с заменой изношенных элементов.
+
+После ремонта автомобиль собирается обратно, после чего игрок может протестировать его на подъёмнике или динамометрическом стенде. Это позволяет проверить мощность, исправность и качество выполненной работы.
+
+Помимо заказов клиентов, игрок может заниматься покупкой автомобилей на аукционах или находить их на свалках. Такие машины часто требуют полного восстановления, но позволяют заработать больше денег при перепродаже.
+
+Экономическая система игры включает баланс доходов и расходов: покупка деталей, инструментов и новых рабочих мест требует вложений, но более сложные заказы приносят больший доход.
+
+Также присутствует система прогрессии мастерской: по мере развития открываются новые инструменты, расширяется гараж и становятся доступны более сложные заказы и редкие автомобили.
+
+Геймплей сочетает техническую точность, медленный темп и стратегическое развитие бизнеса, создавая ощущение реальной работы автосервиса.
+</p>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section id="history">
+  <h2>История разработки</h2>
+  <div class="box">
+    Car Mechanic Simulator 2018 разработана студией Red Dot Games и издана PlayWay S.A.
+
+    Игра является частью серии Car Mechanic Simulator, которая началась как нишевый симулятор и позже стала полноценной франшизой.
+
+    Разработка CMS 2018 была направлена на улучшение реализма, переработку системы разборки автомобилей и расширение экономики.
+
+    После выхода в 2018 году игра быстро стала популярной благодаря детализированному ремонту автомобилей и большому количеству лицензированных машин.
+
+    После релиза проект поддерживался DLC, добавляющими новые автомобили и возможности.
+
+    CMS 2018 закрепила формат серии и стала одной из самых известных частей франшизы.
+  </div>
+</section>
+
+<section id="cars">
+<h2>Автомобили (DLC)</h2>
+
+<div class="box">
+
+<p>
+В Car Mechanic Simulator 2018 представлено более 40+ базовых автомобилей и множество дополнительных машин, добавленных через DLC. Все автомобили лицензированы и разделены по брендам и типам.
+</p>
+
+</div>
+
+<div class="dlc-grid">
+
+  <div class="dlc-card">
+    <h3>🇺🇸 Американские бренды</h3>
+    <p>Ford, Dodge, Jeep, Chrysler, Chevrolet (DLC/контент)</p>
+  </div>
+
+  <div class="dlc-card">
+    <h3>🇩🇪 Европейские бренды</h3>
+    <p>Porsche, Bentley, Maserati, Volkswagen, BMW (контент DLC)</p>
+  </div>
+
+  <div class="dlc-card">
+    <h3>🇯🇵 Японские бренды</h3>
+    <p>Mazda и другие японские автомобили из DLC</p>
+  </div>
+
+  <div class="dlc-card">
+    <h3>🏎 Суперкары</h3>
+    <p>Pagani, Lotus, Porsche GT модели</p>
+  </div>
+
+  <div class="dlc-card">
+    <h3>🚙 Внедорожники</h3>
+    <p>Jeep, SUV модели, пикапы</p>
+  </div>
+
+  <div class="dlc-card">
+    <h3>🚗 Классические авто</h3>
+    <p>USA Classics DLC + ретро автомобили</p>
+  </div>
+
+</div>
+
+</section>
+
+<!-- DLC -->
+<section id="dlc">
+<h2>Все DLC (Car Mechanic Simulator 2018)</h2>
+
+<div class="dlc-grid">
+
+  <div class="dlc-card">
+    <h3>Mazda DLC</h3>
+    <p>Лицензированные автомобили Mazda.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Jeep DLC</h3>
+    <p>Внедорожники Jeep.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Ford DLC</h3>
+    <p>Классические автомобили Ford.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Porsche DLC</h3>
+    <p>Спортивные автомобили Porsche.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Pagani DLC</h3>
+    <p>Гиперкары Pagani.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Bentley DLC</h3>
+    <p>Роскошные автомобили Bentley.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Lotus DLC</h3>
+    <p>Лёгкие спортивные автомобили Lotus.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Hot Rod DLC</h3>
+    <p>Кастомные Hot Rod автомобили.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Vans & Campers DLC</h3>
+    <p>Фургоны и кемперы для ремонта и тюнинга.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Rims DLC</h3>
+    <p>Новые диски и колесные решения.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Tuning DLC</h3>
+    <p>Расширенный тюнинг и модификации автомобилей.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Garage Customization DLC</h3>
+    <p>Кастомизация и улучшение гаража.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>USA Classics DLC</h3>
+    <p>Классические американские автомобили 60-х.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Maserati DLC</h3>
+    <p>Роскошные автомобили Maserati.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+  <div class="dlc-card">
+    <h3>Chrysler DLC</h3>
+    <p>Американские автомобили Chrysler.</p>
+    <a class="dlc-btn" href="https://store.steampowered.com/app/645630/" target="_blank">Купить</a>
+  </div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Car Mechanic Simulator Fan Site
+</footer>
+
+</body>
+</html>
